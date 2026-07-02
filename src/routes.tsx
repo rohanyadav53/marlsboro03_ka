@@ -15,6 +15,7 @@ import ProductTemplate from "./components/ProductTemplate";
 import Industries from "./pages/industries/Industries";
 import IndustryTemplate from "./components/IndustryTemplate";
 import Sustainability from "./pages/Sustainability";
+import IAmRecyclable from "./pages/IAmRecyclable";
 import Certifications from "./pages/Certifications";
 import Careers from "./pages/Careers";
 import Contact from "./pages/Contact";
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
       { path: PATHS.industries, element: <Industries /> },
       { path: "/industry-solutions/:slug", element: <IndustryTemplate /> },
       { path: PATHS.sustainability, element: <Sustainability /> },
+      { path: PATHS.recyclable, element: <IAmRecyclable /> },
       { path: PATHS.certifications, element: <Certifications /> },
       { path: PATHS.careers, element: <Careers /> },
       { path: PATHS.contact, element: <Contact /> },

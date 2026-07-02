@@ -139,14 +139,26 @@ export function Button({
   return <button type="button" onClick={onClick} className={cls}>{inner}</button>;
 }
 
-/* ---------------- Image placeholder ---------------- */
+/* ---------------- Image / placeholder frame ----------------
+ * One framed slot for site imagery. Pass `src` to show a real photo; leave it
+ * off (or undefined) to show the icon + caption placeholder. This means any
+ * photo slot becomes a real image with a single prop — no layout change.
+ *   <ImagePlaceholder icon={Factory} caption={t.common.photoCaption} />   // placeholder
+ *   <ImagePlaceholder src="/assets/images/industries/chemicals.jpg" alt={name} />  // real photo
+ */
 export function ImagePlaceholder({
   ratio = "4/3",
+  src,
+  alt = "",
   caption,
   icon: Icon,
   className = "",
 }: {
   ratio?: "16/9" | "4/3" | "1/1" | "3/2";
+  /** Real image URL/path (e.g. a file in /public). When set, a photo renders instead of the placeholder. */
+  src?: string;
+  /** Alt text for the real image (required for accessibility once a photo is set). */
+  alt?: string;
   caption?: string;
   icon?: LucideIcon;
   className?: string;
@@ -157,10 +169,18 @@ export function ImagePlaceholder({
     "1/1": "aspect-square",
     "3/2": "aspect-[3/2]",
   };
+  const frame = `relative overflow-hidden rounded-2xl border border-line ${ratios[ratio]} ${className}`;
+
+  if (src) {
+    return (
+      <div className={frame}>
+        <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+      </div>
+    );
+  }
+
   return (
-    <div
-      className={`weave-ink relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface text-muted ${ratios[ratio]} ${className}`}
-    >
+    <div className={`weave-ink flex flex-col items-center justify-center bg-surface text-muted ${frame}`}>
       {Icon && <Icon className="h-10 w-10 opacity-40" strokeWidth={1.4} />}
       {caption && <span className="mt-2 px-4 text-center text-xs font-medium opacity-70">{caption}</span>}
     </div>

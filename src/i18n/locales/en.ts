@@ -17,6 +17,7 @@ export const en = {
     products: "Products",
     industries: "Industry Solutions",
     sustainability: "Sustainability",
+    recyclable: "I AM RECYCLABLE",
     certifications: "Certifications",
     careers: "Careers",
     contact: "Contact",

@@ -55,11 +55,17 @@ export type IndustryId = keyof Dict["industries"]["items"];
 export type MenuLink = { to: string; label: Label; icon?: LucideIcon; desc?: Label };
 
 // ---- Header primary nav (mega keys drive the dropdown panels) ----
-export const PRIMARY_NAV: { label: Label; to: string; mega?: "about" | "products" | "industries" }[] = [
+// `accent: "green"` flags the eco link so the Header renders it in bold green.
+export const PRIMARY_NAV: {
+  label: Label;
+  to: string;
+  mega?: "about" | "products" | "industries";
+  accent?: "green";
+}[] = [
   { label: (t) => t.nav.about, to: PATHS.about, mega: "about" },
   { label: (t) => t.nav.products, to: PATHS.products, mega: "products" },
   { label: (t) => t.nav.industries, to: PATHS.industries, mega: "industries" },
-  { label: (t) => t.nav.sustainability, to: PATHS.sustainability },
+  { label: (t) => t.nav.recyclable, to: PATHS.recyclable, accent: "green" },
   { label: (t) => t.nav.certifications, to: PATHS.certifications },
   { label: (t) => t.nav.contact, to: PATHS.contact },
 ];

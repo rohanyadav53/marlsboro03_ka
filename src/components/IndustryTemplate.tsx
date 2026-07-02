@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, Navigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { SquareCheckBig, ArrowRight } from "lucide-react";
 import { useT } from "../i18n/I18nContext";
@@ -11,6 +11,7 @@ import PageHero from "./PageHero";
 import { Section, ImagePlaceholder } from "./ui";
 import { CtaBand } from "./blocks";
 import { FadeIn } from "./Motion";
+import NotFound from "../pages/NotFound";
 
 /** Red ☑ checklist row. */
 function CheckRow({ children }: { children: string }) {
@@ -27,15 +28,16 @@ export default function IndustryTemplate() {
   const { slug = "" } = useParams();
   const industry = industryBySlug(slug);
   const entry = INDUSTRIES.find((i) => i.slug === slug);
-
-  if (!industry || !entry) return <Navigate to={PATHS.industries} replace />;
-
-  const text = t.catalog.industries[industry.id];
-  const item = t.industries.items[entry.id];
   const [active, setActive] = useState(0); // gallery index
   const [tab, setTab] = useState(0); // active tab index
 
-  const hasGallery = industry.images.length > 0;
+  if (!industry || !entry) return <NotFound />;
+
+  const text = t.catalog.industries[industry.id];
+  const item = t.industries.items[entry.id];
+  const Icon = entry.icon; // sector icon, shown in the photo placeholder
+
+  const hasThumbs = industry.images.length > 1;
   const hasFeatures = industry.features.length > 0;
   const hasBenefits = industry.benefits.length > 0;
   const hasTabs = industry.tabs.length > 0;
@@ -50,35 +52,44 @@ export default function IndustryTemplate() {
         crumbs={[{ label: t.nav.industries, to: PATHS.industries }, { label: text?.name ?? item.name }]}
       />
 
-      {/* Upper: gallery + copy */}
+      {/* Upper: featured photo + copy */}
       <Section bg="white">
-        <div className={`grid gap-12 ${hasGallery ? "lg:grid-cols-2 lg:gap-14" : ""}`}>
-          {/* Gallery */}
-          {hasGallery ? (
-            <FadeIn>
-              <ImagePlaceholder ratio="4/3" caption={industry.images[active]} className="w-full" />
-              {industry.images.length > 1 && (
-                <div className="mt-3 grid grid-cols-4 gap-3">
-                  {industry.images.map((img, i) => (
-                    <button
-                      key={img}
-                      type="button"
-                      onClick={() => setActive(i)}
-                      aria-label={`View image ${i + 1}`}
-                      className={`overflow-hidden rounded-lg border-2 transition-colors ${
-                        i === active ? "border-red" : "border-line hover:border-blue/40"
-                      }`}
-                    >
-                      <ImagePlaceholder ratio="1/1" caption={`#${i + 1}`} className="rounded-md border-0" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </FadeIn>
-          ) : null}
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
+          {/* Featured photo — sticky on desktop.
+              To add a real photo: put a file in /public and set the industry's
+              `images` in src/data/catalog.ts, e.g.
+                images: ["/assets/images/industries/chemicals-industrial.jpg"]
+              images[0] is the featured photo; any extras become thumbnails. */}
+          <FadeIn className="lg:sticky lg:top-28 self-start">
+            <ImagePlaceholder
+              ratio="4/3"
+              src={industry.images[active]}
+              alt={text?.name ?? item.name}
+              icon={Icon}
+              caption={t.common.photoCaption}
+              className="w-full"
+            />
+            {hasThumbs && (
+              <div className="mt-3 grid grid-cols-4 gap-3">
+                {industry.images.map((img, i) => (
+                  <button
+                    key={img}
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-label={`View image ${i + 1}`}
+                    className={`overflow-hidden rounded-lg border-2 transition-colors ${
+                      i === active ? "border-red" : "border-line hover:border-blue/40"
+                    }`}
+                  >
+                    <ImagePlaceholder ratio="1/1" src={img} alt={`${text?.name ?? item.name} ${i + 1}`} icon={Icon} className="rounded-md border-0" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </FadeIn>
 
           {/* Copy */}
-          <FadeIn delay={hasGallery ? 0.1 : 0}>
+          <FadeIn delay={0.1}>
             <h2 className="font-display text-2xl font-bold text-ink">{t.industry.introduction}</h2>
             <span className="mt-2 block h-0.5 w-10 rounded bg-red" />
             <p className="mt-4 leading-relaxed text-muted">{text?.introduction ?? item.body}</p>

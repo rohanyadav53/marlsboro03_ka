@@ -108,15 +108,25 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive: a }) =>
-                  `relative rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
-                    a ? "text-blue" : "text-ink/75 hover:text-blue"
-                  }`
+                  item.accent === "green"
+                    ? `relative rounded-md px-3 py-2 text-sm font-bold uppercase tracking-wide transition-colors ${
+                        a ? "text-emerald-700" : "text-emerald-600 hover:text-emerald-700"
+                      }`
+                    : `relative rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+                        a ? "text-blue" : "text-ink/75 hover:text-blue"
+                      }`
                 }
               >
                 {({ isActive: a }) => (
                   <>
                     {item.label(t)}
-                    {a && <span className="absolute -bottom-px left-3 right-3 h-0.5 rounded bg-red" />}
+                    {a && (
+                      <span
+                        className={`absolute -bottom-px left-3 right-3 h-0.5 rounded ${
+                          item.accent === "green" ? "bg-emerald-600" : "bg-red"
+                        }`}
+                      />
+                    )}
                   </>
                 )}
               </NavLink>
@@ -235,7 +245,9 @@ export default function Header() {
                       key={item.to}
                       to={item.to}
                       onClick={() => setDrawer(false)}
-                      className="block border-b border-line/70 px-2 py-3.5 text-base font-semibold text-ink"
+                      className={`block border-b border-line/70 px-2 py-3.5 text-base font-semibold ${
+                        item.accent === "green" ? "font-bold uppercase tracking-wide text-emerald-600" : "text-ink"
+                      }`}
                     >
                       {item.label(t)}
                     </Link>
