@@ -86,19 +86,18 @@ export function ProductCards() {
 export function IndustryCards() {
   const t = useT();
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
       {INDUSTRIES.map(({ id, slug, icon: Icon }, i) => (
         <FadeIn key={slug} delay={(i % 4) * 0.07}>
-          <Link
-            to={industryPath(slug)}
-            className="group h-full rounded-2xl border border-line bg-surface p-6 transition-all hover:border-blue/30 hover:bg-white hover:shadow-lg"
-          >
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue transition-colors group-hover:bg-blue group-hover:text-white">
-              <Icon className="h-6 w-6" />
-            </span>
-            <h3 className="mt-4 font-display text-base font-bold text-ink">{t.industries.items[id].name}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{t.industries.items[id].lead}</p>
-          </Link>
+          <div className="flex flex-col items-start gap-3">
+            <Icon className="h-6 w-6 text-blue" />
+            <Link
+              to={industryPath(slug)}
+              className="font-display text-base font-bold text-ink transition-colors hover:text-blue"
+            >
+              {t.industries.items[id].name}
+            </Link>
+          </div>
         </FadeIn>
       ))}
     </div>
